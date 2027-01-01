@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>菜園打地鼠</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Noto+Sans+TC:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg class="scene" viewBox="0 0 1200 210" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<circle cx="820" cy="62" r="36" fill="var(--sun)"/>
+<g fill="#fff" opacity=".75"><path d="M380 72a24 24 0 0 1 44-14 30 30 0 0 1 54 8 18 18 0 0 1 4 36H384a16 16 0 0 1-4-30z"/><path d="M960 52a16 16 0 0 1 30-9 20 20 0 0 1 36 5 12 12 0 0 1 2 24h-66a10 10 0 0 1-2-20z"/></g>
+<path d="M0 150Q190 70 420 140T820 125T1200 130V210H0z" fill="var(--hill)"/>
+<path d="M0 185Q300 145 620 178T1200 165V211H0z" fill="var(--grass)"/>
+</svg>
+
+<!-- 角色圖案：地鼠、金地鼠、兔子 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<clipPath id="mouth"><path d="M-20-80H220V130H180A80 27 0 0 1 20 130H-20z"/></clipPath>
+<g id="face">
+<g class="eyes"><ellipse cx="80" cy="66" rx="6" ry="9" fill="#160d08"/><ellipse cx="120" cy="66" rx="6" ry="9" fill="#160d08"/><circle cx="82" cy="62.500" r="2.500" fill="#fff"/><circle cx="122" cy="62.500" r="2.500" fill="#fff"/></g>
+<g class="dizzy" stroke="#22120a" stroke-width="5" stroke-linecap="round"><path d="M73 59l14 14m0-14L73 73M113 59l14 14m0-14l-14 14"/></g></g>
+<g id="body"><path d="M48 180V78a52 54 0 0 1 104 0v102z"/><path d="M128 32a52 54 0 0 1 24 46v102h-26q14-90 2-148z" fill="#000" opacity=".16"/></g>
+<g id="snout"><ellipse cx="100" cy="94" rx="19" ry="12" fill="#e94f79"/><ellipse cx="94" cy="90" rx="5" ry="3" fill="#fff" opacity=".85"/></g>
+<g id="mole"><g fill="#93603c"><path d="M48 180V78a52 58 0 0 1 104 0v102z"/><path d="M126 34a52 58 0 0 1 26 44v102h-26q13-83 0-146z" fill="#6f452e" opacity=".18"/></g><use href="#snout"/></g>
+<g id="gold"><g fill="#f5b81c"><circle cx="56" cy="46" r="13"/><circle cx="144" cy="46" r="13"/><use href="#body"/></g><use href="#snout"/></g>
+<g id="bunny"><g fill="#fbf6f0"><path d="M66 44Q44-34 66-38T92 34zM134 44Q156-34 134-38T108 34z"/><use href="#body"/></g><path d="M71 24Q58-22 67-26T83 24zM129 24Q142-22 133-26T117 24z" fill="#f7a8b8"/><circle cx="64" cy="88" r="9" fill="#f7a8b8" opacity=".7"/><circle cx="136" cy="88" r="9" fill="#f7a8b8" opacity=".7"/><path d="M93 81h14l-7 8z" fill="#e0607a"/><path d="M100 89v5m0 0q-7 7-12 1m12-1q7 7 12 1" fill="none" stroke="#22120a" stroke-width="2.500" stroke-linecap="round"/></g>
+</defs></svg>
+
+<main class="game">
+<header><h1>菜園打地鼠</h1>
+<button class="icon" id="sound" aria-label="音效" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="wave" d="M16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/></svg></button>
+<button class="icon" id="pause" aria-label="暫停"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></header>
+
+<section class="hud" aria-label="計分板">
+<dl><div><dt>分數</dt><dd id="score">0</dd></div><div><dt>時間</dt><dd id="time">30</dd></div><div><dt>連擊</dt><dd id="combo">0</dd></div><div><dt>最高分</dt><dd id="best">0</dd></div></dl>
+<div class="bar"><i id="bar"></i></div>
+<ul class="rules">
+<li><svg viewBox="30 -12 140 140"><use href="#mole"/><use href="#face"/></svg>地鼠<b>+10</b></li>
+<li><svg viewBox="30 -12 140 140"><use href="#gold"/><use href="#face"/></svg>金地鼠<b>+30</b></li>
+<li><svg viewBox="30 -40 140 168"><use href="#bunny"/><use href="#face"/></svg>兔子別打<b>−20</b></li></ul>
+</section>
+
+<section class="field" aria-label="地鼠洞">
+<div class="holes" id="holes"></div>
+<div class="panel" id="panel">
+<h2 id="ptitle">準備好槌子了嗎？</h2>
+<div id="final" hidden></div>
+<p id="ptext">地鼠 +10，金地鼠 +30，打到兔子 −20。每連續打中 5 下，倍率加 1，最高 3 倍。</p>
+<fieldset id="levels"><legend>難度</legend>
+<label><input type="radio" name="lv" id="lv-easy" value="easy">簡單</label>
+<label><input type="radio" name="lv" id="lv-normal" value="normal" checked>普通</label>
+<label><input type="radio" name="lv" id="lv-hard" value="hard">困難</label></fieldset>
+<button id="go">開始遊戲</button>
+<button id="restart" hidden>重新開始</button>
+</div></section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
